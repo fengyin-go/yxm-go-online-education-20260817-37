@@ -68,7 +68,7 @@ func (s *Service) UpdateProgress(id string, percent int) (*model.Progress, error
 		return nil, err
 	}
 	// 若该报名下所有章节均完成，则自动完成报名
-	if percent > 100 {
+	if percent >= 100 {
 		s.maybeCompleteEnrollment(p.EnrollmentID)
 	}
 	return p, nil
