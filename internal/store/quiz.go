@@ -12,7 +12,7 @@ func (s *MemoryStore) CreateQuiz(q *model.Quiz) error {
 			return ErrConflict
 		}
 	}
-	s.quizzes[q.ID] = q
+	s.quizzes[q.ID] = q.Clone()
 	return nil
 }
 
@@ -23,7 +23,7 @@ func (s *MemoryStore) GetQuiz(id string) (*model.Quiz, error) {
 	if !ok {
 		return nil, ErrNotFound
 	}
-	return q, nil
+	return q.Clone(), nil
 }
 
 func (s *MemoryStore) ListQuizzes() []*model.Quiz {
@@ -31,7 +31,7 @@ func (s *MemoryStore) ListQuizzes() []*model.Quiz {
 	defer s.mu.RUnlock()
 	list := make([]*model.Quiz, 0, len(s.quizzes))
 	for _, q := range s.quizzes {
-		list = append(list, q)
+		list = append(list, q.Clone())
 	}
 	return list
 }
@@ -42,7 +42,7 @@ func (s *MemoryStore) ListQuizzesByCourse(courseID string) []*model.Quiz {
 	list := make([]*model.Quiz, 0)
 	for _, q := range s.quizzes {
 		if q.CourseID == courseID {
-			list = append(list, q)
+			list = append(list, q.Clone())
 		}
 	}
 	return list

@@ -20,17 +20,21 @@ func (s *Service) CreateQuiz(input model.Quiz) (*model.Quiz, error) {
 		CourseID:  input.CourseID,
 		Title:     input.Title,
 		PassScore: input.PassScore,
-		Questions: input.Questions,
+		Questions: model.CloneQuestions(input.Questions),
 		CreatedAt: time.Now(),
 	}
 	if err := s.store.CreateQuiz(q); err != nil {
 		return nil, err
 	}
-	return q, nil
+	return q.Clone(), nil
 }
 
 func (s *Service) GetQuiz(id string) (*model.Quiz, error) {
-	return s.store.GetQuiz(id)
+	q, err := s.store.GetQuiz(id)
+	if err != nil {
+		return nil, err
+	}
+	return q.Clone(), nil
 }
 
 func (s *Service) ListQuizzes(courseID string, page, size int) ([]*model.Quiz, int, error) {

@@ -32,7 +32,7 @@ func (s *Server) createQuiz(w http.ResponseWriter, r *http.Request) {
 		CourseID:  req.CourseID,
 		Title:     req.Title,
 		PassScore: req.PassScore,
-		Questions: req.Questions,
+		Questions: model.CloneQuestions(req.Questions),
 	})
 	if err != nil {
 		writeServiceError(w, err)

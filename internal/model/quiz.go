@@ -13,6 +13,14 @@ type Question struct {
 	Score   int      `json:"score"`
 }
 
+func (q Question) Clone() Question {
+	cp := q
+	if q.Options != nil {
+		cp.Options = append([]string(nil), q.Options...)
+	}
+	return cp
+}
+
 func (q *Question) Validate() error {
 	q.Content = strings.TrimSpace(q.Content)
 	if q.Content == "" {
@@ -38,6 +46,26 @@ type Quiz struct {
 	PassScore int        `json:"pass_score"`
 	Questions []Question `json:"questions"`
 	CreatedAt time.Time  `json:"created_at"`
+}
+
+func CloneQuestions(in []Question) []Question {
+	if in == nil {
+		return nil
+	}
+	out := make([]Question, len(in))
+	for i := range in {
+		out[i] = in[i].Clone()
+	}
+	return out
+}
+
+func (qz *Quiz) Clone() *Quiz {
+	if qz == nil {
+		return nil
+	}
+	cp := *qz
+	cp.Questions = CloneQuestions(qz.Questions)
+	return &cp
 }
 
 func (qz *Quiz) Validate() error {
