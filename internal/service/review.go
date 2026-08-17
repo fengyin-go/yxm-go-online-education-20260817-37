@@ -18,8 +18,8 @@ func (s *Service) CreateReview(input model.Review) (*model.Review, error) {
 	}
 	// 跨实体校验：评价者须有该课程的有效报名
 	hasEnrollment := false
-	for _, e := range s.store.ListEnrollments() {
-		if e.CourseID == input.CourseID && e.UserID == input.UserID && e.Status != model.EnrollmentCanceled {
+	for _, e := range s.store.ListEnrollmentsByUserCourse(input.UserID, input.CourseID) {
+		if model.CanReviewCourse(e.Status) {
 			hasEnrollment = true
 			break
 		}

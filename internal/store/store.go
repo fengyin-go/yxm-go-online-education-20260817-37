@@ -49,6 +49,7 @@ type Store interface {
 	CreateEnrollment(e *model.Enrollment) error
 	GetEnrollment(id string) (*model.Enrollment, error)
 	ListEnrollments() []*model.Enrollment
+	ListEnrollmentsByUserCourse(userID, courseID string) []*model.Enrollment
 	UpdateEnrollment(e *model.Enrollment) error
 	DeleteEnrollment(id string) error
 

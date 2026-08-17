@@ -26,6 +26,10 @@ func CanTransitionEnrollment(from, to string) bool {
 	return false
 }
 
+func CanReviewCourse(status string) bool {
+	return status == EnrollmentEnrolled || status == EnrollmentCompleted
+}
+
 // Enrollment 课程报名记录。
 // Amount 表示实付金额（分）。
 type Enrollment struct {

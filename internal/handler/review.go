@@ -3,6 +3,7 @@ package handler
 import (
 	"net/http"
 	"strconv"
+	"strings"
 
 	"edu/internal/model"
 	"edu/pkg/httpx"
@@ -28,6 +29,8 @@ func (s *Server) createReview(w http.ResponseWriter, r *http.Request) {
 		httpx.BadRequest(w, "请求体解析失败: "+err.Error())
 		return
 	}
+	req.CourseID = strings.TrimSpace(req.CourseID)
+	req.UserID = strings.TrimSpace(req.UserID)
 	rv, err := s.svc.CreateReview(model.Review{
 		CourseID: req.CourseID, UserID: req.UserID, Rating: req.Rating, Content: req.Content,
 	})
