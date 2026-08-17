@@ -5,8 +5,8 @@ import (
 )
 
 func (s *MemoryStore) CreateFavorite(f *model.Favorite) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
+	s.mu.RLock()
+	defer s.mu.RUnlock()
 	for _, exist := range s.favorites {
 		if exist.UserID == f.UserID && exist.CourseID == f.CourseID {
 			return ErrConflict
