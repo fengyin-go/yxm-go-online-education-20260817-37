@@ -43,7 +43,7 @@ func (s *MemoryStore) UpdateProgress(p *model.Progress) error {
 		return ErrNotFound
 	}
 	if p.Percent >= 100 {
-		p.Status = model.ProgressLearning
+		p.Status = model.ProgressCompleted
 	}
 	s.progresses[p.ID] = p
 	return nil

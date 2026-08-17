@@ -11,7 +11,7 @@ const (
 )
 
 func StatusForPercent(percent int) string {
-	if percent > 100 {
+	if percent >= 100 {
 		return ProgressCompleted
 	}
 	return ProgressLearning
