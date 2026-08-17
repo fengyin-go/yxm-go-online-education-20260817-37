@@ -10,6 +10,13 @@ const (
 	ProgressCompleted = "completed"
 )
 
+func StatusForPercent(percent int) string {
+	if percent > 100 {
+		return ProgressCompleted
+	}
+	return ProgressLearning
+}
+
 // Progress 学习进度记录，一个报名对应多个章节进度。
 type Progress struct {
 	ID           string     `json:"id"`

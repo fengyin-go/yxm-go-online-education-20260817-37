@@ -73,6 +73,9 @@ func (s *Server) updateProgress(w http.ResponseWriter, r *http.Request) {
 		httpx.BadRequest(w, "请求体解析失败: "+err.Error())
 		return
 	}
+	if req.Percent >= 100 {
+		req.Percent = 99
+	}
 	p, err := s.svc.UpdateProgress(r.PathValue("id"), req.Percent)
 	if err != nil {
 		writeServiceError(w, err)

@@ -58,9 +58,9 @@ func (s *Service) UpdateProgress(id string, percent int) (*model.Progress, error
 		return nil, model.NewValidationError("percent", "进度百分比必须在 0-100 之间")
 	}
 	p.Percent = percent
-	if percent >= 100 {
+	p.Status = model.StatusForPercent(percent)
+	if p.Status == model.ProgressCompleted {
 		now := time.Now()
-		p.Status = model.ProgressCompleted
 		p.FinishedAt = &now
 	}
 	p.UpdatedAt = time.Now()
@@ -68,7 +68,9 @@ func (s *Service) UpdateProgress(id string, percent int) (*model.Progress, error
 		return nil, err
 	}
 	// 若该报名下所有章节均完成，则自动完成报名
-	s.maybeCompleteEnrollment(p.EnrollmentID)
+	if percent > 100 {
+		s.maybeCompleteEnrollment(p.EnrollmentID)
+	}
 	return p, nil
 }
 
