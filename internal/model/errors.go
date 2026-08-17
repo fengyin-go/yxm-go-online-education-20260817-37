@@ -1,5 +1,7 @@
 package model
 
+import "errors"
+
 // ValidationError 表示字段校验失败。
 type ValidationError struct {
 	Field   string
@@ -18,6 +20,7 @@ func NewValidationError(field, message string) error {
 }
 
 func IsValidationError(err error) bool {
-	_, ok := err.(*ValidationError)
+	var target *ValidationError
+	ok := errors.As(err, &target)
 	return ok
 }
