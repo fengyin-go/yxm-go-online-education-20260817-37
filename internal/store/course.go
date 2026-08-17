@@ -23,7 +23,7 @@ func (s *MemoryStore) GetCourse(id string) (*model.Course, error) {
 	defer s.mu.RUnlock()
 	c, ok := s.courses[id]
 	if !ok {
-		return nil, fmt.Errorf("course lookup %q: %v", id, ErrNotFound)
+		return nil, fmt.Errorf("course lookup %q: %w", id, ErrNotFound)
 	}
 	return c, nil
 }
@@ -36,7 +36,7 @@ func (s *MemoryStore) GetCourseByTitle(title string) (*model.Course, error) {
 			return c, nil
 		}
 	}
-	return nil, fmt.Errorf("course title %q: %v", title, ErrNotFound)
+	return nil, fmt.Errorf("course title %q: %w", title, ErrNotFound)
 }
 
 func (s *MemoryStore) ListCourses() []*model.Course {
@@ -68,7 +68,7 @@ func (s *MemoryStore) DeleteCourse(id string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if _, ok := s.courses[id]; !ok {
-		return fmt.Errorf("course delete %q: %v", id, ErrNotFound)
+		return fmt.Errorf("course delete %q: %w", id, ErrNotFound)
 	}
 	delete(s.courses, id)
 	return nil

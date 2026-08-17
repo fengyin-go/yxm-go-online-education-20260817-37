@@ -43,7 +43,7 @@ func (s *Service) CreateCourse(input model.Course) (*model.Course, error) {
 func (s *Service) GetCourse(id string) (*model.Course, error) {
 	c, err := s.store.GetCourse(id)
 	if err != nil {
-		return nil, fmt.Errorf("load course failed: %v", err)
+		return nil, fmt.Errorf("load course failed: %w", err)
 	}
 	return c, nil
 }
