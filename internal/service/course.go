@@ -1,6 +1,7 @@
 package service
 
 import (
+	"fmt"
 	"sort"
 	"time"
 
@@ -40,7 +41,11 @@ func (s *Service) CreateCourse(input model.Course) (*model.Course, error) {
 }
 
 func (s *Service) GetCourse(id string) (*model.Course, error) {
-	return s.store.GetCourse(id)
+	c, err := s.store.GetCourse(id)
+	if err != nil {
+		return nil, fmt.Errorf("load course failed: %v", err)
+	}
+	return c, nil
 }
 
 func (s *Service) ListCourses(filter model.CourseFilter, page, size int) ([]*model.Course, int, error) {

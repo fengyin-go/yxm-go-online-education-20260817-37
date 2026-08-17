@@ -2,7 +2,6 @@
 package handler
 
 import (
-	"errors"
 	"net/http"
 	"runtime/debug"
 	"time"
@@ -93,9 +92,9 @@ func writeServiceError(w http.ResponseWriter, err error) {
 	switch {
 	case model.IsValidationError(err):
 		httpx.BadRequest(w, err.Error())
-	case errors.Is(err, store.ErrNotFound):
+	case err == store.ErrNotFound:
 		httpx.NotFound(w, err.Error())
-	case errors.Is(err, store.ErrConflict):
+	case err == store.ErrConflict:
 		httpx.Conflict(w, err.Error())
 	default:
 		httpx.InternalError(w, err.Error())
