@@ -15,14 +15,16 @@ func (s *Service) CreateQuiz(input model.Quiz) (*model.Quiz, error) {
 	if _, err := s.store.GetCourse(input.CourseID); err != nil {
 		return nil, err
 	}
-	q := &model.Quiz{
+	// 深拷贝题目，断开与调用方传入切片底层数组的共享，
+	// 避免调用方之后修改原题目选项时连带改动已保存的测验内容。
+	q := (&model.Quiz{
 		ID:        idgen.Hex(),
 		CourseID:  input.CourseID,
 		Title:     input.Title,
 		PassScore: input.PassScore,
 		Questions: input.Questions,
 		CreatedAt: time.Now(),
-	}
+	}).Clone()
 	if err := s.store.CreateQuiz(q); err != nil {
 		return nil, err
 	}
@@ -30,7 +32,12 @@ func (s *Service) CreateQuiz(input model.Quiz) (*model.Quiz, error) {
 }
 
 func (s *Service) GetQuiz(id string) (*model.Quiz, error) {
-	return s.store.GetQuiz(id)
+	q, err := s.store.GetQuiz(id)
+	if err != nil {
+		return nil, err
+	}
+	// 返回深拷贝，避免调用方修改返回值时污染存储中的测验。
+	return q.Clone(), nil
 }
 
 func (s *Service) ListQuizzes(courseID string, page, size int) ([]*model.Quiz, int, error) {

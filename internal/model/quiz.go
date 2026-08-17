@@ -72,3 +72,24 @@ func (qz *Quiz) TotalScore() int {
 	}
 	return total
 }
+
+// Clone 返回 Quiz 的深拷贝。Questions 及其 Options 都会被复制到底层数组互不共享的新切片，
+// 这样调用方修改传入的题目或选项时不会影响已保存的测验内容，修改返回值也不会污染存储。
+func (qz *Quiz) Clone() *Quiz {
+	if qz == nil {
+		return nil
+	}
+	clone := *qz
+	if qz.Questions != nil {
+		clone.Questions = make([]Question, len(qz.Questions))
+		for i := range qz.Questions {
+			clone.Questions[i] = qz.Questions[i]
+			if qz.Questions[i].Options != nil {
+				opts := make([]string, len(qz.Questions[i].Options))
+				copy(opts, qz.Questions[i].Options)
+				clone.Questions[i].Options = opts
+			}
+		}
+	}
+	return &clone
+}
