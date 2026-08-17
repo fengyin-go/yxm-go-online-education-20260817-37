@@ -14,7 +14,7 @@ type Favorite struct {
 }
 
 func (f *Favorite) Validate() error {
-	f.UserID = strings.TrimSpace(f.UserID)
+	f.Normalize()
 	if f.UserID == "" {
 		return NewValidationError("user_id", "用户不能为空")
 	}
@@ -22,6 +22,11 @@ func (f *Favorite) Validate() error {
 		return NewValidationError("course_id", "课程不能为空")
 	}
 	return nil
+}
+
+func (f *Favorite) Normalize() {
+	f.UserID = strings.TrimSpace(f.UserID)
+	f.CourseID = strings.TrimSpace(f.CourseID)
 }
 
 type FavoriteFilter struct {

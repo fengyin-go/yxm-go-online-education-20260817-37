@@ -2,6 +2,7 @@ package handler
 
 import (
 	"net/http"
+	"strings"
 
 	"edu/internal/model"
 	"edu/pkg/httpx"
@@ -24,6 +25,8 @@ func (s *Server) favorite(w http.ResponseWriter, r *http.Request) {
 		httpx.BadRequest(w, "请求体解析失败: "+err.Error())
 		return
 	}
+	req.UserID = strings.TrimSpace(req.UserID)
+	req.CourseID = strings.TrimSpace(req.CourseID)
 	f, err := s.svc.Favorite(req.UserID, req.CourseID)
 	if err != nil {
 		writeServiceError(w, err)
@@ -35,6 +38,8 @@ func (s *Server) favorite(w http.ResponseWriter, r *http.Request) {
 func (s *Server) unfavorite(w http.ResponseWriter, r *http.Request) {
 	userID := r.URL.Query().Get("user_id")
 	courseID := r.URL.Query().Get("course_id")
+	userID = strings.TrimSpace(userID)
+	courseID = strings.TrimSpace(courseID)
 	if err := s.svc.Unfavorite(userID, courseID); err != nil {
 		writeServiceError(w, err)
 		return

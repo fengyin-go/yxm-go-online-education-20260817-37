@@ -11,6 +11,10 @@ import (
 
 // Favorite 收藏课程。
 func (s *Service) Favorite(userID, courseID string) (*model.Favorite, error) {
+	input := model.Favorite{UserID: userID, CourseID: courseID}
+	input.Normalize()
+	userID = input.UserID
+	courseID = input.CourseID
 	if userID == "" {
 		return nil, model.NewValidationError("user_id", "用户不能为空")
 	}
@@ -36,6 +40,10 @@ func (s *Service) Favorite(userID, courseID string) (*model.Favorite, error) {
 
 // Unfavorite 取消收藏。
 func (s *Service) Unfavorite(userID, courseID string) error {
+	input := model.Favorite{UserID: userID, CourseID: courseID}
+	input.Normalize()
+	userID = input.UserID
+	courseID = input.CourseID
 	for _, f := range s.store.ListFavorites() {
 		if f.UserID == userID && f.CourseID == courseID {
 			return s.store.DeleteFavorite(f.ID)
